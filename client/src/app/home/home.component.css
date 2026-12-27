@@ -1,0 +1,102 @@
+.flap {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 182, 39, .25);
+  border-radius: 4px;
+  background: #04101F;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .4);
+  color: #FFB627;
+  font: 700 20px/1.3 'IBM Plex Mono', monospace;
+}
+
+.sign {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 3px;
+  background: #FFB627;
+  color: #1A1200;
+  font-weight: 800;
+}
+
+/* A sticky plane on the centreline: scrolling taxis it, no script needed. */
+.taxiline {
+  position: absolute;
+  inset: 0 auto 0 36px;
+  width: 3px;
+  overflow-y: clip;
+  background: rgba(255, 182, 39, .28);
+}
+.taxiing {
+  position: sticky;
+  top: 45svh;
+  width: 44px;
+  height: 44px;
+  margin-left: -20.5px;
+}
+.taxiing svg { fill: #F2EFE6; rotate: 180deg; overflow: visible; }
+/* The line already travelled. Longer than the page; .taxiline clips it. */
+.taxiing::before {
+  content: '';
+  position: absolute;
+  left: 20.5px;
+  bottom: 50%;
+  width: 3px;
+  height: 9999px;
+  background: #FFB627;
+}
+
+.scene {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  background: #04101F;
+  view-timeline: --scene;
+}
+.scene text { font: 700 14px 'IBM Plex Mono', monospace; text-anchor: middle; }
+.contact { fill: #A9B5C9; }
+.contact rect { fill: #102847; }
+.target, .carousel.match text { fill: #FFB627; }
+.target rect { fill: #3A2F1C; stroke: #FFB627; }
+.carousel rect { fill: #102847; }
+.carousel text, .bag text { font-size: 22px; }
+.carousel text, .callsign { fill: #F2EFE6; }
+.carousel.match rect { stroke: #FFB627; stroke-width: 2; }
+.scene .callsign { font-size: 18px; text-anchor: start; }
+.pump rect { fill: #173458; }
+.pump text { fill: #F2EFE6; }
+.pump.released rect { fill: #3FB68B; }
+.pump.released text { fill: #062219; }
+
+@media (min-width: 1024px) {
+  /* Centre of the 128px gutter between the 5fr and 7fr columns. */
+  .taxiline { left: calc(32px + (100% - 192px) * 5 / 12 + 62.5px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flap { animation: flap 400ms calc(var(--i) * 70ms) cubic-bezier(.16, 1, .3, 1) backwards; }
+  @keyframes flap { from { transform: scaleY(.1); } }
+
+  /* Artwork is drawn in its finished state, so browsers without scroll timelines show that. */
+  @supports (animation-timeline: view()) {
+    .near-a, .near-b, .near-c, .bag, .belt, .fuel, .roll, .speed {
+      animation: from-start linear backwards;
+      animation-timeline: --scene;
+      animation-range: entry 70% cover 45%;
+    }
+    @keyframes from-start { from { transform: var(--from); } }
+    .near-a { --from: translate(-110px, -66px); }
+    .near-b { --from: translate(90px, 42px); }
+    .near-c { --from: translate(130px, -88px); }
+    .bag { --from: translateY(-150px); }
+    .belt { --from: translateY(-40px); }
+    .roll { --from: translateX(-330px); }
+    .fuel, .speed { transform-box: fill-box; }
+    .fuel { --from: scaleY(.04); transform-origin: bottom; }
+    .speed { --from: scaleX(.04); transform-origin: left; }
+
+    .released { animation: light linear backwards; animation-timeline: --scene; animation-range: cover 40% cover 45%; }
+    @keyframes light { from { opacity: 0; } }
+
+    .taxiing svg { animation: lift linear forwards; animation-timeline: scroll(root); animation-range: 85% 100%; }
+    @keyframes lift { to { scale: 1.6; filter: drop-shadow(14px -22px 5px rgba(0, 0, 0, .5)); } }
+  }
+}
