@@ -30,6 +30,7 @@
   "dataGroups": [
     {
       "name": "games",
+      "version": 2,
       "urls": ["/games/**"],
       "cacheConfig": {
         "strategy": "performance",

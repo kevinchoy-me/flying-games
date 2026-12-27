@@ -1,29 +1,116 @@
-<div class="min-h-[100dvh] bg-[#0A1830] text-[#F2EFE6]">
-  <header class="px-5 pb-4 border-b border-white/10 pt-[max(1.5rem,env(safe-area-inset-top))]">
-    <p class="font-mono text-[10px] tracking-[0.2em] text-[#B37E1C]">TERMINAL 1</p>
-    <h1 class="text-2xl font-extrabold tracking-tight">Hangar Games</h1>
-    <p class="text-sm text-[#7C8CA8] mt-1">Pick a game to play.</p>
+<svg class="absolute h-0 w-0" aria-hidden="true">
+  <symbol id="aircraft" viewBox="-20 -20 40 40">
+    <path d="M0-19c1.7 0 2.6 2.6 2.6 5.500V-5L18 5v3.500L2.6 4l-.6 8.500 5 3.700V19L0 17l-7 2v-2.800l5-3.700L-2.6 4-18 8.500V5L-2.6-5v-8.500C-2.6-16.400-1.7-19 0-19z" />
+  </symbol>
+</svg>
+
+<div class="min-h-[100dvh] bg-navy text-paper">
+  <header
+    class="mx-auto grid max-w-6xl gap-8 px-5 pb-16 pt-[max(2.5rem,env(safe-area-inset-top))] lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:pb-28 lg:pt-24"
+  >
+    <div>
+      <h1 class="text-[clamp(3.5rem,8vw,6.5rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">Hangar<br />Games</h1>
+      <p class="mt-5 max-w-[34ch] text-base leading-relaxed text-haze lg:text-lg">
+        Four quick games, one aircraft. Bring it in, unload it, fuel it, get it out.
+      </p>
+    </div>
+
+    <nav aria-label="Games" class="rounded-[14px] border border-white/10 bg-ink px-4 pb-1 pt-3 lg:px-6 lg:pt-5">
+      <div class="flex justify-between pb-2 font-mono text-xs font-medium text-haze" aria-hidden="true">
+        <span>Game</span><span>Best</span>
+      </div>
+      @for (game of games; track game.id) {
+        <a
+          [routerLink]="['/play', game.id]"
+          class="group flex min-h-[60px] items-center justify-between gap-4 border-t border-white/10 active:opacity-70 lg:min-h-[76px]"
+        >
+          <span class="text-xl font-bold tracking-tight transition-colors duration-200 group-hover:text-amber lg:text-2xl">{{ game.title }}</span>
+          <span class="flap" [style.--i]="$index"><span class="sr-only">Best score </span>{{ game.best }}</span>
+        </a>
+      }
+    </nav>
   </header>
 
-  <main class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+  <main class="track relative mx-auto max-w-6xl px-5 lg:px-8">
+    <div class="taxiline" aria-hidden="true">
+      <div class="taxiing"><svg viewBox="0 0 44 44"><use href="#aircraft" width="44" height="44" /></svg></div>
+    </div>
+
     @for (game of games; track game.id) {
-      <a
-        [routerLink]="['/play', game.id]"
-        class="group flex flex-col gap-3 min-h-[44px] rounded-2xl p-4 bg-[#102847] border border-white/10 active:scale-[0.98] transition-transform"
-      >
-        <div class="flex items-center gap-2">
-          <span class="h-2.5 w-2.5 rounded-full" [style.backgroundColor]="game.accent"></span>
-          <span class="font-mono text-[10px] tracking-[0.15em] text-[#7C8CA8]">{{ game.eyebrow | uppercase }}</span>
+      <section class="stop relative grid gap-6 pb-24 pl-14 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-32 lg:pb-40 lg:pl-0">
+        <div>
+          <p class="sign">{{ game.stage }}</p>
+          <h2 class="mt-5 text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-none tracking-[-0.035em]">{{ game.title }}</h2>
+          <p class="mt-4 max-w-[38ch] leading-relaxed text-haze">{{ game.tagline }}</p>
+          <a
+            [routerLink]="['/play', game.id]"
+            class="mt-6 inline-flex min-h-[48px] items-center rounded-[10px] bg-amber px-7 font-bold text-[#1A1200] transition-transform duration-200 active:scale-[0.96]"
+          >
+            Play {{ game.title }}
+          </a>
         </div>
-        <h2 class="text-lg font-bold leading-tight">{{ game.title }}</h2>
-        <p class="text-sm text-[#7C8CA8] leading-snug">{{ game.tagline }}</p>
-        <span
-          class="mt-auto inline-flex items-center justify-center min-h-[44px] rounded-xl font-semibold text-sm"
-          [style.color]="game.accent"
-        >
-          Play &rarr;
-        </span>
-      </a>
+
+        <svg class="scene order-first lg:order-none" viewBox="0 0 480 300" aria-hidden="true">
+          @switch (game.id) {
+            @case ('atc-tap') {
+              <g fill="none" stroke="#3FB68B" stroke-opacity=".3">
+                <circle cx="240" cy="150" r="60" /><circle cx="240" cy="150" r="120" /><circle cx="240" cy="150" r="190" /><circle cx="240" cy="150" r="260" />
+                <path d="M0 150h480M240 0v300" />
+              </g>
+              <circle cx="240" cy="150" r="20" fill="#E4572E" fill-opacity=".12" stroke="#E4572E" stroke-dasharray="4 4" />
+              <g class="near-a"><g transform="translate(120 78)" class="contact"><use href="#aircraft" x="-14" y="-14" width="28" height="28" transform="rotate(121)" /><rect x="-29" y="20" width="58" height="21" rx="3" /><text y="35">SQ318</text></g></g>
+              <g class="near-b"><g transform="translate(384 216)" class="contact"><use href="#aircraft" x="-14" y="-14" width="28" height="28" transform="rotate(-65)" /><rect x="-29" y="20" width="58" height="21" rx="3" /><text y="35">CX420</text></g></g>
+              <g class="near-c"><g transform="translate(296 112)" class="contact target"><use href="#aircraft" x="-14" y="-14" width="28" height="28" transform="rotate(-124)" /><rect x="-29" y="20" width="58" height="21" rx="3" /><text y="35">TR765</text></g></g>
+            }
+            @case ('baggage-sort') {
+              <g class="belt" fill="#173458">
+                @for (y of [-40, 0, 40, 80, 120, 160]; track y) { <rect x="24" [attr.y]="y" width="432" height="20" /> }
+              </g>
+              <rect y="196" width="480" height="104" fill="#060E1C" />
+              <path d="M24 188h432" stroke="#FFB627" stroke-width="3" stroke-dasharray="12 8" />
+              @for (code of ['HKG', 'SIN', 'NRT', 'DPS']; track code) {
+                <g [attr.transform]="'translate(' + (24 + $index * 110) + ' 212)'" class="carousel" [class.match]="code === 'SIN'">
+                  <rect width="102" height="64" rx="10" /><text x="51" y="40">{{ code }}</text>
+                </g>
+              }
+              <g class="bag">
+                <path d="M224 78v-9a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v9" fill="none" stroke="#F2EFE6" stroke-width="5" />
+                <rect x="190" y="78" width="100" height="70" rx="9" fill="#F2EFE6" />
+                <text x="240" y="122" fill="#0A1830">SIN</text>
+              </g>
+            }
+            @case ('fuel-gauge') {
+              @for (bay of ['TR977', 'QR696']; track bay) {
+                <g [attr.transform]="'translate(' + (24 + $index * 222) + ' 24)'">
+                  <rect width="210" height="252" rx="12" fill="#102847" />
+                  <text x="18" y="36" class="callsign">{{ bay }}</text>
+                  <rect x="140" y="20" width="46" height="212" rx="5" fill="#04101F" />
+                  <rect class="fuel" x="140" [attr.y]="$last ? 152 : 76" width="46" [attr.height]="$last ? 80 : 156" fill="#4E8FD9" />
+                  <rect x="140" [attr.y]="$last ? 92 : 58" width="46" height="44" fill="#3FB68B" fill-opacity=".35" stroke="#3FB68B" stroke-width="2" />
+                  <g class="pump"><rect x="18" y="184" width="104" height="48" rx="8" /><text x="70" y="213">HOLD</text></g>
+                  @if ($first) {
+                    <g class="pump released"><rect x="18" y="184" width="104" height="48" rx="8" /><text x="70" y="213">RELEASE</text></g>
+                  }
+                </g>
+              }
+            }
+            @case ('runway-rush') {
+              <rect y="40" width="480" height="120" fill="#1B1D22" />
+              <path d="M0 100h480" stroke="#F2EFE6" stroke-opacity=".5" stroke-width="4" stroke-dasharray="30 22" />
+              <g class="roll"><use href="#aircraft" x="-36" y="-36" width="72" height="72" transform="translate(376 100) rotate(90)" fill="#F2EFE6" /></g>
+              <rect x="24" y="200" width="432" height="52" rx="6" fill="#102847" />
+              <rect class="speed" x="24" y="200" width="330" height="52" fill="#4E8FD9" />
+              <rect x="318" y="200" width="76" height="52" fill="#3FB68B" fill-opacity=".35" stroke="#3FB68B" stroke-width="2" />
+              <rect x="432" y="200" width="24" height="52" fill="#E4572E" fill-opacity=".7" />
+              <text x="356" y="277" fill="#3FB68B">VR</text>
+            }
+          }
+        </svg>
+      </section>
     }
   </main>
+
+  <footer class="mx-auto max-w-6xl px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pl-[4.75rem] text-sm text-haze lg:px-8">
+    Created by Kevin Choy
+  </footer>
 </div>
